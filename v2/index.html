@@ -18,7 +18,8 @@ article,.price,.phone,.polaroid,aside{border-radius:22px;background:#fffaf2;bord
 @media print{nav,footer,.actions,.top,button,audio,video,.toast{display:none!important}.world,.game,.compact,article{background:white;box-shadow:none;border:none;margin:auto}.polaroid{transform:none}*{print-color-adjust:exact}}
 
 
-</style><script id="payload" type="application/json">null</script><script>window.standalone=true
+
+.pick{background:#ffe6dc;border:1px solid #e4aea3;border-radius:16px;padding:20px}.pick p{font-size:15px}.choice{border-radius:16px;min-height:55px;font-size:17px}.choice:disabled{opacity:1}.choice.yes{background:#d9f5da;color:#195f3b}.choice.miss{background:#ffdedb}.scene img{border:6px solid white;box-shadow:var(--shadow);height:180px;max-width:95%;object-fit:contain;transform:rotate(-2deg);margin:14px auto}.scene .art{margin-top:12px;aspect-ratio:2}.garden{position:relative}.garden button{position:absolute;color:#c2284f;font-size:23px}progress{border-radius:30px;overflow:hidden}button.wide{white-space:normal;overflow-wrap:anywhere}</style><script id="payload" type="application/json">null</script><script>window.cloud=location.hostname==='playmystory.vercel.app' || (location.pathname.startsWith('/app/') && location.hostname.endsWith('.vercel.app'));window.standalone=!window.cloud
 window.embedded=JSON.parse(document.getElementById('payload').textContent)
 window.giftFile=async function(d){
 let clone=document.documentElement.cloneNode(true)
@@ -44,11 +45,11 @@ Object.defineProperty(exports, "default", {
 });
 const _react = /*#__PURE__*/ _interop_require_wildcard(load(1));
 const _model = load(3);
-const _Explore = load(4);
-const _Studio = /*#__PURE__*/ _interop_require_default(load(5));
-const _Game = /*#__PURE__*/ _interop_require_default(load(6));
-const _Account = load(7);
-const _Delivery = load(8);
+const _Explore = load(5);
+const _Studio = /*#__PURE__*/ _interop_require_default(load(6));
+const _StoryGame = /*#__PURE__*/ _interop_require_default(load(7));
+const _Account = load(8);
+const _Delivery = load(9);
 function _interop_require_default(obj) {
     return obj && obj.__esModule ? obj : {
         default: obj
@@ -105,7 +106,7 @@ function Recipient({ id, text }) {
         id,
         text
     ]);
-    return story ? /*#__PURE__*/ _react.default.createElement(_Game.default, {
+    return story ? /*#__PURE__*/ _react.default.createElement(_StoryGame.default, {
         d: story,
         recipient: true
     }) : /*#__PURE__*/ _react.default.createElement("section", null, /*#__PURE__*/ _react.default.createElement("h2", null, error || 'Unwrapping your gift…'), /*#__PURE__*/ _react.default.createElement("button", {
@@ -127,8 +128,8 @@ function App() {
         if (window.standalone) setMode('offline');
         else (0, _model.api)('me').then((r)=>{
             setUser(r.user);
-            setMode(r.mode);
-        }).catch(()=>setMode('offline'));
+            setMode(r.storage === false ? 'unavailable' : r.mode);
+        }).catch(()=>setMode('unavailable'));
         return ()=>window.removeEventListener('hashchange', render);
     }, []);
     (0, _react.useEffect)(()=>{
@@ -168,11 +169,11 @@ function App() {
         role: "status",
         onClick: ()=>msg('')
     }, notice, " ×") : null;
-    if (window.embedded && !path) return /*#__PURE__*/ _react.default.createElement(_Game.default, {
+    if (window.embedded && !path) return /*#__PURE__*/ _react.default.createElement(_StoryGame.default, {
         d: window.embedded,
         recipient: true
     });
-    if (page === 'demo' && _model.titles[id] && _model.prices[plan]) return /*#__PURE__*/ _react.default.createElement(_Game.default, {
+    if (page === 'demo' && _model.titles[id] && _model.prices[plan]) return /*#__PURE__*/ _react.default.createElement(_StoryGame.default, {
         key: path,
         d: (0, _model.sample)(id, plan),
         exit: ()=>(0, _model.go)('themes/' + id)
@@ -182,7 +183,7 @@ function App() {
         id: a,
         text: a === 'text' ? b : null
     });
-    if (page === 'preview' && !(0, _model.issue)(d)) return /*#__PURE__*/ _react.default.createElement(_Game.default, {
+    if (page === 'preview' && !(0, _model.issue)(d)) return /*#__PURE__*/ _react.default.createElement(_StoryGame.default, {
         preview: true,
         d: d,
         exit: ()=>(0, _model.go)('create/preview')
@@ -274,7 +275,7 @@ function App() {
         key: path
     }, body), noticeBox, /*#__PURE__*/ _react.default.createElement("footer", null, /*#__PURE__*/ _react.default.createElement("a", {
         href: "#/"
-    }, "♥ PlayMyStory"), /*#__PURE__*/ _react.default.createElement("small", null, "Preview edition · No real charges"), /*#__PURE__*/ _react.default.createElement("a", {
+    }, "♥ PlayMyStory"), /*#__PURE__*/ _react.default.createElement("small", null, mode === 'live' ? 'Secure checkout via Razorpay' : 'Test edition · No real charges'), /*#__PURE__*/ _react.default.createElement("a", {
         href: "#/account"
     }, user || 'Sign in')));
 }
@@ -932,6 +933,7 @@ _export(exports, {
         return titles;
     }
 });
+const _Couples = load(4);
 const _react = /*#__PURE__*/ _interop_require_default(load(1));
 function _interop_require_default(obj) {
     return obj && obj.__esModule ? obj : {
@@ -958,11 +960,11 @@ const prices = [
     10,
     15
 ], counts = [
-    3,
-    5,
-    7,
     10,
-    15
+    12,
+    15,
+    18,
+    24
 ], durations = [
     '2–2½',
     '2¼–3',
@@ -1065,75 +1067,28 @@ const paths = [
     'Preview'
 ];
 const levels = [
-    'Catch',
-    'Pairs',
-    'Quiz',
-    'Puzzle',
-    'Hunt',
-    'Letter',
-    'Echo',
-    'Decode',
-    'Fireflies',
-    'Lock',
-    'Postcards',
-    'Cinema'
+    'Your questions',
+    'Heart catch',
+    'More memories',
+    'Wishing game',
+    'Photo reveal',
+    'Love letter'
 ];
 function route(p) {
-    return [
-        [
-            0,
-            1,
-            2,
-            3,
-            4,
-            5
-        ],
-        [
-            0,
-            1,
-            2,
-            3,
-            6,
-            4,
-            5
-        ],
-        [
-            0,
-            1,
-            2,
-            3,
-            6,
-            4,
-            7,
-            5
-        ],
-        [
-            0,
-            1,
-            2,
-            3,
-            6,
-            8,
-            4,
-            7,
-            9,
-            5
-        ],
-        [
-            0,
-            1,
-            2,
-            3,
-            10,
-            6,
-            8,
-            4,
-            7,
-            9,
-            11,
-            5
-        ]
-    ][p];
+    return p >= 3 ? [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+    ] : [
+        0,
+        1,
+        2,
+        4,
+        5
+    ];
 }
 const fresh = ()=>({
         from: '',
@@ -1208,10 +1163,14 @@ function sample(theme = 0, plan = 0) {
             3,
             6
         ][theme]],
-        questions: prompts.slice(0, counts[plan]).map((q, i)=>[
+        questions: _Couples.bank.slice(0, counts[plan]).map(([q, a, b], i)=>i % 3 === 1 ? [
                 q,
-                a[i],
-                b[i]
+                b,
+                a
+            ] : [
+                q,
+                a,
+                b
             ]),
         memory: 'We met at the corner café. Two coffees, masala fries and terrible puns. The rain started just as we left.',
         note: [
@@ -1249,7 +1208,7 @@ function Art({ id, children, className = '' }) {
     }, children);
 }
 async function api(path, body) {
-    let r = await fetch('/api/' + path, body === undefined ? {
+    let r = await fetch(window.cloud ? '/api/story?route=' + encodeURIComponent(path) : '/api/' + path, body === undefined ? {
         cache: 'no-store'
     } : {
         method: 'POST',
@@ -1260,6 +1219,11 @@ async function api(path, body) {
     });
     let data = await r.json().catch(()=>null);
     if (!data || !r.ok) throw Error(data?.error || 'The story server is unavailable.');
+    if (path.startsWith('play/') && data.parts) {
+        let chunks = [];
+        for(let i = 0; i < data.parts; i++)chunks.push((await api(path + '/' + i)).chunk);
+        return JSON.parse(chunks.join(''));
+    }
     return data;
 }
 async function task(fn, msg) {
@@ -1285,6 +1249,222 @@ async function draft(action, key, data) {
         };
         tx.onabort = ()=>err(Error('Draft storage is full'));
     });
+}
+
+},function(module,exports){"use strict";
+Object.defineProperty(exports, "__esModule", {
+    value: true
+});
+function _export(target, all) {
+    for(var name in all)Object.defineProperty(target, name, {
+        enumerable: true,
+        get: Object.getOwnPropertyDescriptor(all, name).get
+    });
+}
+_export(exports, {
+    get Picker () {
+        return Picker;
+    },
+    get bank () {
+        return bank;
+    }
+});
+const _react = /*#__PURE__*/ _interop_require_wildcard(load(1));
+const _model = load(3);
+function _getRequireWildcardCache(nodeInterop) {
+    if (typeof WeakMap !== "function") return null;
+    var cacheBabelInterop = new WeakMap();
+    var cacheNodeInterop = new WeakMap();
+    return (_getRequireWildcardCache = function(nodeInterop) {
+        return nodeInterop ? cacheNodeInterop : cacheBabelInterop;
+    })(nodeInterop);
+}
+function _interop_require_wildcard(obj, nodeInterop) {
+    if (!nodeInterop && obj && obj.__esModule) {
+        return obj;
+    }
+    if (obj === null || typeof obj !== "object" && typeof obj !== "function") {
+        return {
+            default: obj
+        };
+    }
+    var cache = _getRequireWildcardCache(nodeInterop);
+    if (cache && cache.has(obj)) {
+        return cache.get(obj);
+    }
+    var newObj = {
+        __proto__: null
+    };
+    var hasPropertyDescriptor = Object.defineProperty && Object.getOwnPropertyDescriptor;
+    for(var key in obj){
+        if (key !== "default" && Object.prototype.hasOwnProperty.call(obj, key)) {
+            var desc = hasPropertyDescriptor ? Object.getOwnPropertyDescriptor(obj, key) : null;
+            if (desc && (desc.get || desc.set)) {
+                Object.defineProperty(newObj, key, desc);
+            } else {
+                newObj[key] = obj[key];
+            }
+        }
+    }
+    newObj.default = obj;
+    if (cache) {
+        cache.set(obj, newObj);
+    }
+    return newObj;
+}
+const bank = [
+    [
+        'What did I notice first about you?',
+        'Your smile',
+        'Your voice'
+    ],
+    [
+        'What’s my perfect date with you?',
+        'Chai and a long walk',
+        'Dinner under fairy lights'
+    ],
+    [
+        'Who would get lost even with Maps?',
+        'You',
+        'Me'
+    ],
+    [
+        'Which text would make my morning?',
+        'I dreamed about you',
+        'Come outside, I’m here'
+    ],
+    [
+        'What makes me feel most loved?',
+        'A long hug',
+        'A thoughtful message'
+    ],
+    [
+        'Who catches feelings faster?',
+        'You',
+        'Me'
+    ],
+    [
+        'If we had a free weekend, where would I take us?',
+        'A cabin in the hills',
+        'A beach at sunset'
+    ],
+    [
+        'What’s my biggest weakness around you?',
+        'Your laugh',
+        'The way you look at me'
+    ],
+    [
+        'How would I save our memories?',
+        'A box of little notes',
+        'A camera roll full of us'
+    ],
+    [
+        'Who is more likely to steal the last fry?',
+        'You',
+        'Me'
+    ],
+    [
+        'How do I want us to make up after a fight?',
+        'Talk it out right away',
+        'Take a breather, then talk'
+    ],
+    [
+        'What would I choose for our next anniversary?',
+        'Recreate our first date',
+        'Try something completely new'
+    ],
+    [
+        'Who would stay on a call until sunrise?',
+        'You',
+        'Me'
+    ],
+    [
+        'Which surprise would I keep forever?',
+        'A handwritten letter',
+        'A playlist made for me'
+    ],
+    [
+        'What would I rather learn with you?',
+        'Dancing',
+        'Cooking'
+    ],
+    [
+        'Who says “five minutes” and takes half an hour?',
+        'You',
+        'Me'
+    ],
+    [
+        'What’s my favourite way to say I miss you?',
+        'Send a silly reel',
+        'Call for no reason'
+    ],
+    [
+        'Where would I frame our first photo together?',
+        'By my desk',
+        'Next to my bed'
+    ],
+    [
+        'Which tiny thing would mean more to me?',
+        'Remembering my order',
+        'Remembering an important date'
+    ],
+    [
+        'What should our next midnight adventure be?',
+        'A drive with music',
+        'Making pancakes together'
+    ],
+    [
+        'Who would cry first at a romantic ending?',
+        'You',
+        'Me'
+    ],
+    [
+        'What would I pick for our future home?',
+        'A balcony garden',
+        'A cosy movie corner'
+    ],
+    [
+        'Which would I choose right now?',
+        'One more first kiss',
+        'One more first meeting'
+    ],
+    [
+        'How would I spend a rainy evening?',
+        'Dancing in the rain',
+        'Under a blanket together'
+    ]
+];
+function Picker({ d, patch }) {
+    const [i, set] = (0, _react.useState)(0);
+    const filled = d.questions.filter((q)=>q.some((x)=>x.trim()));
+    const available = bank.filter((q)=>!filled.some((a)=>a[0] === q[0]));
+    if (!available.length || filled.length >= _model.counts[d.plan]) return /*#__PURE__*/ _react.default.createElement("p", null, "Question pack filled. You can edit every answer below.");
+    let [q, a, b] = available[i % available.length];
+    function add(x, y) {
+        patch({
+            questions: [
+                ...filled,
+                [
+                    q,
+                    x,
+                    y
+                ]
+            ]
+        });
+        set(0);
+    }
+    return /*#__PURE__*/ _react.default.createElement("div", {
+        className: "pick"
+    }, /*#__PURE__*/ _react.default.createElement("small", null, "QUICK PICKS · ", filled.length, " / ", _model.counts[d.plan]), /*#__PURE__*/ _react.default.createElement("h3", null, q), /*#__PURE__*/ _react.default.createElement("p", null, "Tap your answer. ", d.to || 'Your person', " will try to guess it. “Me” means you, the sender."), /*#__PURE__*/ _react.default.createElement("button", {
+        className: "wide",
+        onClick: ()=>add(a, b)
+    }, a), /*#__PURE__*/ _react.default.createElement("button", {
+        className: "wide",
+        onClick: ()=>add(b, a)
+    }, b), /*#__PURE__*/ _react.default.createElement("button", {
+        className: "plain",
+        onClick: ()=>set(i + 1)
+    }, "Different question ↻"));
 }
 
 },function(module,exports){"use strict";
@@ -1362,7 +1542,7 @@ function Home() {
         className: "pitch"
     }, /*#__PURE__*/ _react.default.createElement("span", {
         className: "eyebrow"
-    }, "✦   PLAYABLE GIFTS FROM ₹49"), /*#__PURE__*/ _react.default.createElement("h1", null, "Turn your", /*#__PURE__*/ _react.default.createElement("br", null), "love story", /*#__PURE__*/ _react.default.createElement("br", null), /*#__PURE__*/ _react.default.createElement("em", null, "into a game.")), /*#__PURE__*/ _react.default.createElement("p", null, "Hide your photos, inside jokes and a secret letter in a little adventure made just for them."), /*#__PURE__*/ _react.default.createElement("div", {
+    }, "✦   PLAYABLE GIFTS FROM ₹49"), /*#__PURE__*/ _react.default.createElement("h1", null, "Turn your", /*#__PURE__*/ _react.default.createElement("br", null), "love story", /*#__PURE__*/ _react.default.createElement("br", null), /*#__PURE__*/ _react.default.createElement("em", null, "into a game.")), /*#__PURE__*/ _react.default.createElement("p", null, "Turn your couple questions, photos and secret letter into a little adventure made just for them."), /*#__PURE__*/ _react.default.createElement("div", {
         className: "flex flex-wrap gap-3"
     }, /*#__PURE__*/ _react.default.createElement("button", {
         className: "primary",
@@ -1456,12 +1636,12 @@ function Pricing({ choose, current = -1 }) {
             className: "price",
             "aria-pressed": current === i,
             onClick: ()=>choose(i)
-        }, /*#__PURE__*/ _react.default.createElement("strong", null, name), /*#__PURE__*/ _react.default.createElement("h2", null, "₹", _model.prices[i]), /*#__PURE__*/ _react.default.createElement("p", null, (0, _model.route)(i).length, " chapters · ~", _model.durations[i], " min"), /*#__PURE__*/ _react.default.createElement("p", null, _model.limits[i], " photos", /*#__PURE__*/ _react.default.createElement("br", null), _model.counts[i], " quiz questions"), /*#__PURE__*/ _react.default.createElement("small", null, [
-            'Heart hunt & puzzles',
-            'Echo challenge',
-            'Custom avatar & cipher',
-            'Voice note & secret lock',
-            'Video finale & postcards'
+        }, /*#__PURE__*/ _react.default.createElement("strong", null, name), /*#__PURE__*/ _react.default.createElement("h2", null, "₹", _model.prices[i]), /*#__PURE__*/ _react.default.createElement("p", null, "Full pack · ~", _model.durations[i], " min"), /*#__PURE__*/ _react.default.createElement("p", null, _model.limits[i], " photos", /*#__PURE__*/ _react.default.createElement("br", null), _model.counts[i], " quiz questions"), /*#__PURE__*/ _react.default.createElement("small", null, [
+            'Couple quiz & heart catch',
+            'Photo duo',
+            'Custom avatar',
+            'Voice note & bonus round',
+            'Video finale & 24 questions'
         ][i]), /*#__PURE__*/ _react.default.createElement("b", null, current === i ? '✓ Selected' : 'Choose →')))));
 }
 function How() {
@@ -1508,6 +1688,7 @@ Object.defineProperty(exports, "default", {
         return Studio;
     }
 });
+const _Couples = load(4);
 const _react = /*#__PURE__*/ _interop_require_wildcard(load(1));
 const _model = load(3);
 function _getRequireWildcardCache(nodeInterop) {
@@ -1756,14 +1937,17 @@ function Studio({ d, patch, page, save, msg }) {
     }, "♡ Save draft")), /*#__PURE__*/ _react.default.createElement("h2", null, [
         'Who’s it for?',
         'Your photo studio',
-        'Only you two know',
+        'How well do they know you?',
         'Set the scene',
         'Ready to play?'
     ][i]), i === 0 && /*#__PURE__*/ _react.default.createElement(_react.default.Fragment, null, field('from', 'Your name', 'Aarav'), field('to', 'Their name', 'Meera'), field('occasion', 'Occasion', 'Anniversary'), /*#__PURE__*/ _react.default.createElement("p", null, "Choose a pack before adding photos. You can change it later.")), i === 1 && /*#__PURE__*/ _react.default.createElement(Photos, {
         d,
         patch,
         msg
-    }), i === 2 && /*#__PURE__*/ _react.default.createElement(_react.default.Fragment, null, field('memory', 'A memory to unlock', 'Remember when…', true), q.map((a, j)=>/*#__PURE__*/ _react.default.createElement("fieldset", {
+    }), i === 2 && /*#__PURE__*/ _react.default.createElement(_react.default.Fragment, null, field('memory', 'A memory to unlock', 'Remember when…', true), /*#__PURE__*/ _react.default.createElement(_Couples.Picker, {
+        d,
+        patch
+    }), q.map((a, j)=>/*#__PURE__*/ _react.default.createElement("fieldset", {
             key: j
         }, /*#__PURE__*/ _react.default.createElement("legend", null, "Question ", j + 1), a.map((v, k)=>/*#__PURE__*/ _react.default.createElement("label", {
                 key: k
@@ -1787,13 +1971,13 @@ function Studio({ d, patch, page, save, msg }) {
                 questions: [
                     ...q,
                     [
-                        _model.prompts[q.length],
+                        _model.prompts[q.length] || '',
                         '',
                         ''
                     ]
                 ]
             })
-    }, "＋ Add question"), field('note', 'Your secret letter', 'Something you should know…', true), d.plan >= 3 && /*#__PURE__*/ _react.default.createElement(Media, {
+    }, "＋ Write my own question"), field('note', 'Your secret letter', 'Something you should know…', true), d.plan >= 3 && /*#__PURE__*/ _react.default.createElement(Media, {
         d,
         patch,
         msg,
@@ -1838,13 +2022,7 @@ function Studio({ d, patch, page, save, msg }) {
             onClick: ()=>patch({
                     avatar: s
                 })
-        }, s))), /*#__PURE__*/ _react.default.createElement("p", null, "Animal characters unlock at ₹99."), /*#__PURE__*/ _react.default.createElement("label", null, /*#__PURE__*/ _react.default.createElement("input", {
-        type: "checkbox",
-        checked: d.hard,
-        onChange: (e)=>patch({
-                hard: e.target.checked
-            })
-    }), " Expert mode · more targets and faster fireflies")), i === 4 && /*#__PURE__*/ _react.default.createElement(_react.default.Fragment, null, /*#__PURE__*/ _react.default.createElement("p", null, _model.titles[d.theme], " · ", d.photos.length, " photos · ", q.length, " questions"), /*#__PURE__*/ _react.default.createElement("p", null, d.memory), /*#__PURE__*/ _react.default.createElement("button", {
+        }, s))), /*#__PURE__*/ _react.default.createElement("p", null, "Animal characters unlock at ₹99.")), i === 4 && /*#__PURE__*/ _react.default.createElement(_react.default.Fragment, null, /*#__PURE__*/ _react.default.createElement("p", null, _model.titles[d.theme], " · ", d.photos.length, " photos · ", q.length, " questions"), /*#__PURE__*/ _react.default.createElement("p", null, d.memory), /*#__PURE__*/ _react.default.createElement("button", {
         onClick: ()=>(0, _model.issue)(d) ? msg((0, _model.issue)(d)) : (0, _model.go)('preview')
     }, "▷ Play full preview")), /*#__PURE__*/ _react.default.createElement("label", null, "Pack", /*#__PURE__*/ _react.default.createElement("select", {
         value: d.plan,
@@ -1889,7 +2067,7 @@ Object.defineProperty(exports, "__esModule", {
 Object.defineProperty(exports, "default", {
     enumerable: true,
     get: function() {
-        return Game;
+        return StoryGame;
     }
 });
 const _react = /*#__PURE__*/ _interop_require_wildcard(load(1));
@@ -1935,363 +2113,91 @@ function _interop_require_wildcard(obj, nodeInterop) {
     }
     return newObj;
 }
-const range = (n)=>Array.from({
-        length: n
-    }, (_, i)=>i);
-const shuffle = (arr)=>{
-    let a = [
-        ...arr
-    ];
-    for(let i = a.length - 1; i; i--){
-        let j = Math.floor(Math.random() * (i + 1));
-        [a[i], a[j]] = [
-            a[j],
-            a[i]
-        ];
-    }
-    return a;
-};
-const symbols = [
-    '♥',
-    '🗝',
-    '☕',
-    '🌹',
-    '✈',
-    '★',
-    '✉'
-];
-const words = [
-    'SUNSET',
-    'CANDLE',
-    'COFFEE',
-    'FLOWER',
-    'FLIGHT',
-    'FRIEND',
-    'LISTEN'
-];
-const actions = [
-    'Catch the hearts',
-    'Collect the keys',
-    'Serve the coffee',
-    'Gather roses',
-    'Follow the planes',
-    'Catch the stars',
-    'Find the notes'
-];
-const time = [
-    30,
-    27,
-    30,
-    31,
-    35
-];
-function Round({ d, n, finish, relax }) {
-    const seconds = time[d.plan], size = d.hard ? 12 : 9, icon = symbols[d.theme];
-    const [left, set] = (0, _react.useState)(seconds), [paused, pause] = (0, _react.useState)(false), [score, points] = (0, _react.useState)(0), [hint, tell] = (0, _react.useState)(''), [tick, pulse] = (0, _react.useState)(0);
-    const [target, aim] = (0, _react.useState)(()=>Math.floor(Math.random() * size));
-    const [cards, deal] = (0, _react.useState)(()=>shuffle([
-            '♥',
-            '★',
-            '✿',
-            '☀',
-            '♥',
-            '★',
-            '✿',
-            '☀'
-        ]));
-    const [open, flip] = (0, _react.useState)([]), [done, match] = (0, _react.useState)([]);
-    const [tiles, sort] = (0, _react.useState)(()=>shuffle(range(9))), [pick, select] = (0, _react.useState)(-1);
-    const [seq, sequence] = (0, _react.useState)(()=>[
-            1,
-            3,
-            2
-        ]), [step, advance] = (0, _react.useState)(0), [watch, flash] = (0, _react.useState)(0);
-    const [photo, change] = (0, _react.useState)(0), [moves, move] = (0, _react.useState)(0);
-    const active = (0, _react.useRef)(0), elapsed = (0, _react.useRef)(0);
-    const goal = {
-        0: 12,
-        1: 4,
-        3: 1,
-        4: 10,
-        6: 2,
-        8: 10
-    }[n];
-    const complete = relax ? score >= goal : left === 0 && score > 0;
-    const nextTarget = ()=>aim((t)=>(t + 1 + Math.floor(Math.random() * (size - 1))) % size);
-    (0, _react.useEffect)(()=>{
-        if (complete || paused) return;
-        let last = performance.now();
-        let timer = setInterval(()=>{
-            let now = performance.now(), delta = Math.min(now - last, 250);
-            last = now;
-            if (document.hidden || !active.current || now - active.current > 7000) {
-                if (active.current) pause(true);
-                return;
-            }
-            if (!relax) {
-                elapsed.current += delta;
-                set(Math.max(0, seconds - Math.floor(elapsed.current / 1000)));
-            }
-            pulse((k)=>k + 1);
-        }, 100);
-        return ()=>clearInterval(timer);
+function Break({ next, second }) {
+    let [hits, set] = (0, _react.useState)(0), [target, aim] = (0, _react.useState)(3), [miss, reset] = (0, _react.useState)(false);
+    return /*#__PURE__*/ _react.default.createElement(_react.default.Fragment, null, /*#__PURE__*/ _react.default.createElement("small", null, "OPTIONAL · UP TO 2 BONUS STARS"), /*#__PURE__*/ _react.default.createElement("h2", null, second ? 'Make a wish' : 'Catch a little love'), /*#__PURE__*/ _react.default.createElement("p", null, second ? 'Which lantern holds the golden star? One guess.' : 'Tap three hearts as they hop across the sky.'), second ? /*#__PURE__*/ _react.default.createElement("div", {
+        className: "actions"
     }, [
-        complete,
-        paused,
-        relax
-    ]);
-    (0, _react.useEffect)(()=>{
-        if (n === 8 && tick && tick % (d.hard ? 8 : 14) === 0) nextTarget();
-    }, [
-        tick
-    ]);
-    (0, _react.useEffect)(()=>{
-        if (n !== 6 || watch >= seq.length || paused) return;
-        let id = setTimeout(()=>flash((w)=>w + 1), 650);
-        return ()=>clearTimeout(id);
-    }, [
-        watch,
-        seq,
-        paused
-    ]);
-    (0, _react.useEffect)(()=>{
-        if (open.length !== 2) return;
-        let id = setTimeout(()=>flip([]), 550);
-        return ()=>clearTimeout(id);
-    }, [
-        open
-    ]);
-    function gain(s = 'Lovely!') {
-        points((k)=>k + 1);
-        tell(s);
-    }
-    function play(i) {
-        if (complete || paused) return;
-        active.current = performance.now();
-        move((m)=>m + 1);
-        if (n === 1) {
-            if (open.length === 2 || done.includes(i) || open.includes(i)) return;
-            if (open.length && cards[open[0]] === cards[i]) {
-                let list = [
-                    ...done,
-                    ...open,
-                    i
-                ];
-                match(list);
-                flip([]);
-                gain('A pair!');
-                if (list.length === 8) {
-                    deal(shuffle(cards));
-                    match([]);
-                    tell('Set complete! New cards dealt.');
-                }
-            } else flip([
-                ...open,
-                i
-            ]);
-            return;
-        }
-        if (n === 3) {
-            if (pick < 0) {
-                select(i);
-                return;
-            }
-            let a = [
-                ...tiles
-            ];
-            [a[pick], a[i]] = [
-                a[i],
-                a[pick]
-            ];
-            select(-1);
-            if (a.every((v, j)=>v === j)) {
-                gain('Picture restored! Try the next one.');
-                sort(shuffle(range(9)));
-                change((k)=>k + 1);
-            } else {
-                sort(a);
-                tell(a.filter((v, j)=>v === j).length + ' of 9 in place');
-            }
-            ;
-            return;
-        }
-        if (n === 6) {
-            if (watch < seq.length) return;
-            if (seq[step] !== i) {
-                advance(0);
-                flash(0);
-                tell('Watch the pattern again.');
-                return;
-            }
-            if (step + 1 === seq.length) {
-                gain('Perfect echo!');
-                sequence(seq.length < 6 ? [
-                    ...seq,
-                    Math.floor(Math.random() * 4)
-                ] : shuffle([
-                    0,
-                    1,
-                    2,
-                    3
-                ]));
-                advance(0);
-                flash(0);
-            } else {
-                advance(step + 1);
-                tell('Keep going…');
-            }
-            return;
-        }
-        if (i === target) {
-            gain([
-                'Nice catch!',
-                'Keep going!',
-                'You found it!'
-            ][score % 3]);
-            nextTarget();
-        } else tell(n === 4 ? 'Look for ' + icon : 'Try the glowing tile.');
-    }
-    const img = d.photos[photo % Math.max(1, d.photos.length)];
-    const title = n === 0 ? actions[d.theme] : ({
-        1: 'Match the pairs',
-        3: 'Rebuild the picture',
-        4: 'Spot the odd one',
-        6: 'Echo the pattern',
-        8: 'Catch a firefly'
-    })[n];
-    const grid = n === 1 ? cards : n === 3 ? tiles : range(n === 6 ? 4 : size);
-    return /*#__PURE__*/ _react.default.createElement(_react.default.Fragment, null, /*#__PURE__*/ _react.default.createElement("div", {
-        className: "row"
-    }, /*#__PURE__*/ _react.default.createElement("b", null, relax ? 'Goal ' + goal : left + 's'), /*#__PURE__*/ _react.default.createElement("progress", {
-        max: relax ? goal : seconds,
-        value: relax ? score : seconds - left
-    }), /*#__PURE__*/ _react.default.createElement("b", null, "★ ", score)), /*#__PURE__*/ _react.default.createElement("h2", null, title), complete ? /*#__PURE__*/ _react.default.createElement(_react.default.Fragment, null, /*#__PURE__*/ _react.default.createElement(_model.Art, {
-        id: d.theme
-    }), /*#__PURE__*/ _react.default.createElement("h3", null, "Chapter complete · ", score, " stars"), /*#__PURE__*/ _react.default.createElement("button", {
-        className: "primary",
-        onClick: ()=>finish(score)
-    }, "Collect stars →")) : paused ? /*#__PURE__*/ _react.default.createElement(_react.default.Fragment, null, /*#__PURE__*/ _react.default.createElement("p", null, "Paused. Your progress is safe."), /*#__PURE__*/ _react.default.createElement("button", {
-        onClick: ()=>{
-            active.current = performance.now();
-            pause(false);
-        }
-    }, "Resume")) : /*#__PURE__*/ _react.default.createElement(_react.default.Fragment, null, /*#__PURE__*/ _react.default.createElement("p", null, n === 1 ? 'Reveal two matching cards. Clear a board to deal another.' : n === 3 ? 'Tap two tiles to swap them. Arrange 1–9 in reading order.' : n === 6 ? watch < seq.length ? 'Watch the gold tiles…' : 'Your turn · ' + step + ' / ' + seq.length : n === 8 ? 'Tap the moving light ✦ before it flies away.' : n === 4 ? 'Find ' + icon + ' among the decoys.' : 'Tap ' + icon + ' each time it moves.'), /*#__PURE__*/ _react.default.createElement("div", {
-        className: 'board b' + n,
-        style: {
-            gridTemplateColumns: 'repeat(' + (n === 1 ? 4 : n === 6 ? 2 : 3) + ',1fr)'
-        }
-    }, grid.map((v, i)=>{
-        let x = n === 1 ? done.includes(i) || open.includes(i) ? v : '?' : n === 3 ? v + 1 : n === 6 ? [
-            '♥',
-            '✿',
-            '☀',
-            '★'
-        ][i] : target === i ? n === 8 ? '✦' : icon : n === 4 ? [
-            '◆',
-            '✿',
-            '●',
-            '✧'
-        ][(score + i) % 4] : '·';
-        let lit = n === 3 ? pick === i : n === 1 ? done.includes(i) : n === 6 ? seq[watch] === i : n !== 4 && target === i;
-        let style = n !== 3 ? {} : img ? {
-            backgroundImage: 'url(' + img + ')',
-            backgroundSize: '300% 300%',
-            backgroundPosition: v % 3 * 50 + '% ' + Math.floor(v / 3) * 50 + '%'
-        } : {
-            backgroundSize: '600% 1200%',
-            backgroundPosition: (d.theme % 2 * 3 + v % 3) * 20 + '% ' + (Math.floor(d.theme / 2) * 3 + Math.floor(v / 3)) * 100 / 11 + '%'
-        };
-        return /*#__PURE__*/ _react.default.createElement("button", {
+        0,
+        1,
+        2
+    ].map((i)=>/*#__PURE__*/ _react.default.createElement("button", {
             key: i,
-            "data-tile": i,
-            className: lit ? 'lit' : '',
-            style: style,
-            disabled: n === 6 && watch < seq.length || n === 1 && done.includes(i),
-            onClick: ()=>play(i)
-        }, /*#__PURE__*/ _react.default.createElement("span", null, x));
-    })), /*#__PURE__*/ _react.default.createElement("p", {
-        role: "status"
-    }, left === 0 && !score ? 'Score once to finish.' : hint || (!moves && !relax ? 'Clock starts on your first move.' : '')), /*#__PURE__*/ _react.default.createElement("div", {
-        className: "actions"
-    }, /*#__PURE__*/ _react.default.createElement("button", {
-        onClick: ()=>pause(true)
-    }, "Ⅱ Pause"), n === 6 && /*#__PURE__*/ _react.default.createElement("button", {
+            onClick: ()=>next(i === 1 ? 2 : 0)
+        }, "🏮 ", i + 1))) : /*#__PURE__*/ _react.default.createElement("div", {
+        className: "garden"
+    }, /*#__PURE__*/ _react.default.createElement(_model.Art, {
+        id: 7
+    }), /*#__PURE__*/ _react.default.createElement("button", {
+        "aria-label": "Catch heart",
+        style: {
+            left: [
+                20,
+                60,
+                39,
+                72
+            ][target] + '%',
+            top: [
+                12,
+                34,
+                54,
+                16
+            ][target] + '%'
+        },
         onClick: ()=>{
-            advance(0);
-            flash(0);
+            if (hits === 2) return next(2);
+            set(hits + 1);
+            aim(hits);
         }
-    }, "Watch again"))));
+    }, "♥")), /*#__PURE__*/ _react.default.createElement("button", {
+        className: "plain",
+        onClick: ()=>next(0)
+    }, "Skip to the questions →"));
 }
-function Quiz({ d, finish }) {
-    let [i, next] = (0, _react.useState)(0), [fail, wrong] = (0, _react.useState)(false), [score, add] = (0, _react.useState)(0), [order] = (0, _react.useState)(()=>d.questions.map(()=>Math.random() < .5));
-    let [q, a, b] = d.questions[i];
-    return /*#__PURE__*/ _react.default.createElement(_react.default.Fragment, null, /*#__PURE__*/ _react.default.createElement(_model.Art, {
-        id: 2
-    }), /*#__PURE__*/ _react.default.createElement("small", null, "QUESTION ", i + 1, " OF ", d.questions.length), /*#__PURE__*/ _react.default.createElement("h2", null, q), (order[i] ? [
-        a,
-        b
+function StoryGame({ d, exit, recipient = false, preview = false }) {
+    const [page, show] = (0, _react.useState)('intro'), [i, set] = (0, _react.useState)(0), [picked, pick] = (0, _react.useState)(''), [points, score] = (0, _react.useState)(0), [streak, chain] = (0, _react.useState)(0), [correct, won] = (0, _react.useState)(0), [bonus, extra] = (0, _react.useState)(0), [frame, seek] = (0, _react.useState)(0);
+    const [order] = (0, _react.useState)(()=>d.questions.map(()=>Math.random() < .5));
+    let count = d.questions.length, [q, a, b] = d.questions[i], hit = picked === a;
+    const cuts = count < 5 ? [] : count < 16 ? [
+        Math.ceil(count / 2)
     ] : [
-        b,
-        a
-    ]).map((x)=>/*#__PURE__*/ _react.default.createElement("button", {
-            className: "wide",
-            key: x,
-            onClick: ()=>{
-                if (x !== a) return wrong(true);
-                if (i === d.questions.length - 1) return finish(score + (fail ? 0 : 1));
-                add(score + (fail ? 0 : 1));
-                next(i + 1);
-                wrong(false);
-            }
-        }, x)), /*#__PURE__*/ _react.default.createElement("p", {
-        role: "status"
-    }, fail ? 'Almost! Give the other answer a try.' : ''));
-}
-function Special({ n, d, finish, code }) {
-    let [i, set] = (0, _react.useState)(0), [answer, type] = (0, _react.useState)(''), [hint, tell] = (0, _react.useState)(''), word = words[d.theme];
-    if (n === 11 || n === 10) {
-        let last = i >= Math.max(2, d.photos.length) - 1;
-        return /*#__PURE__*/ _react.default.createElement(_react.default.Fragment, null, /*#__PURE__*/ _react.default.createElement("h2", null, n === 11 ? 'Our little film' : 'Postcards from us'), /*#__PURE__*/ _react.default.createElement("div", {
-            className: 'polaroid ' + (n === 11 ? 'film' : ''),
-            key: i
-        }, d.photos[i] ? /*#__PURE__*/ _react.default.createElement("img", {
-            src: d.photos[i],
-            alt: "Memory"
-        }) : /*#__PURE__*/ _react.default.createElement(_model.Art, {
-            id: i % 2 ? 7 : d.theme
-        }), /*#__PURE__*/ _react.default.createElement("p", null, d.captions[i] || [
-            d.memory,
-            d.from + ' & ' + d.to
-        ][i % 2])), n === 11 && d.video && last && /*#__PURE__*/ _react.default.createElement("video", {
-            controls: true,
-            src: d.video,
-            playsInline: true
-        }), /*#__PURE__*/ _react.default.createElement("button", {
-            onClick: ()=>last ? finish(1) : set(i + 1)
-        }, last ? 'Continue →' : 'Next frame →'));
+        Math.ceil(count / 3),
+        Math.ceil(count * 2 / 3)
+    ];
+    const current = Math.min(d.photos.length - 1, Math.floor(i * d.photos.length / count));
+    function answer(x) {
+        if (picked) return;
+        pick(x);
+        if (x === a) {
+            let next = streak + 1;
+            score(points + 5 + (next % 3 === 0 ? 3 : 0));
+            chain(next);
+            won(correct + 1);
+        } else chain(0);
     }
-    return /*#__PURE__*/ _react.default.createElement(_react.default.Fragment, null, /*#__PURE__*/ _react.default.createElement(_model.Art, {
-        id: n === 9 ? 6 : d.theme
-    }), /*#__PURE__*/ _react.default.createElement("h2", null, n === 9 ? 'The last lock' : 'Unscramble the word'), /*#__PURE__*/ _react.default.createElement("h3", null, n === 9 ? 'Which four digits did you find?' : word.split('').reverse().join(' · ')), /*#__PURE__*/ _react.default.createElement("input", {
-        "aria-label": "Solution",
-        value: answer,
-        maxLength: 10,
-        onChange: (e)=>type(e.target.value)
-    }), /*#__PURE__*/ _react.default.createElement("div", {
-        className: "actions"
-    }, /*#__PURE__*/ _react.default.createElement("button", {
-        onClick: ()=>tell(n === 9 ? 'Your code is ' + code : 'Starts with ' + word.slice(0, 3) + ' · ' + word)
-    }, "Hint"), /*#__PURE__*/ _react.default.createElement("button", {
-        className: "primary",
-        onClick: ()=>answer.trim().toUpperCase() === (n === 9 ? code : word) ? finish(1) : tell('Try again or reveal a hint.')
-    }, "Unlock →")), /*#__PURE__*/ _react.default.createElement("p", null, hint));
-}
-function Game({ d, exit, recipient = false, preview = false }) {
-    const [phase, set] = (0, _react.useState)('intro'), [index, step] = (0, _react.useState)(0), [score, total] = (0, _react.useState)(0), [relax, easy] = (0, _react.useState)(false), [code] = (0, _react.useState)(()=>String(Math.floor(1000 + Math.random() * 9000)));
-    let list = (0, _model.route)(d.plan), n = list[index], photo = d.photos[index % Math.max(1, d.photos.length)];
-    function finish(add) {
-        total((v)=>v + add);
-        set('reward');
+    function forward() {
+        if (i + 1 === count) {
+            seek(0);
+            show('album');
+            return;
+        }
+        if (cuts.includes(i + 1)) show('break');
+        else if ((i + 1) % 4 === 0) show('memory');
+        else advance();
+    }
+    function advance() {
+        pick('');
+        set(i + 1);
+        show('quiz');
+    }
+    function replay() {
+        show('intro');
+        set(0);
+        score(0);
+        chain(0);
+        won(0);
+        pick('');
+        extra(0);
     }
     return /*#__PURE__*/ _react.default.createElement("div", {
         className: 'world sky' + d.sky
@@ -2301,68 +2207,91 @@ function Game({ d, exit, recipient = false, preview = false }) {
         onClick: exit
     }, preview ? 'Back to preview' : 'Exit demo')), /*#__PURE__*/ _react.default.createElement("article", {
         className: "game",
-        key: phase + index
-    }, phase === 'intro' ? /*#__PURE__*/ _react.default.createElement(_react.default.Fragment, null, /*#__PURE__*/ _react.default.createElement("small", null, _model.titles[d.theme], " · ~", _model.durations[d.plan], " MIN"), /*#__PURE__*/ _react.default.createElement("h2", null, "For ", d.to), /*#__PURE__*/ _react.default.createElement("button", {
+        key: page + i
+    }, page === 'intro' ? /*#__PURE__*/ _react.default.createElement(_react.default.Fragment, null, /*#__PURE__*/ _react.default.createElement("small", null, _model.titles[d.theme], " · ", count, " QUESTIONS"), /*#__PURE__*/ _react.default.createElement("h2", null, "For ", d.to), /*#__PURE__*/ _react.default.createElement("button", {
         className: "envelope",
-        "aria-label": "Open gift",
-        onClick: ()=>set('map')
+        onClick: ()=>show('quiz')
     }, /*#__PURE__*/ _react.default.createElement(_model.Art, {
         id: 3
-    })), /*#__PURE__*/ _react.default.createElement("p", null, d.from, " left a story for you. Follow the trail and unlock the letter."), /*#__PURE__*/ _react.default.createElement("label", {
-        className: "relax"
-    }, /*#__PURE__*/ _react.default.createElement("input", {
-        type: "checkbox",
-        checked: relax,
-        onChange: (e)=>easy(e.target.checked)
-    }), " Relaxed play · no countdown"), /*#__PURE__*/ _react.default.createElement("button", {
+    })), /*#__PURE__*/ _react.default.createElement("h3", null, "How well do you know ", d.from, "?"), /*#__PURE__*/ _react.default.createElement("p", null, "Guess what ", d.from, " picked. Every correct answer earns 5 stars. Three in a row earns 3 extra. The letter is yours whatever the score."), /*#__PURE__*/ _react.default.createElement("button", {
         className: "primary",
-        onClick: ()=>set('map')
-    }, "Open gift →")) : phase === 'map' ? /*#__PURE__*/ _react.default.createElement(_react.default.Fragment, null, /*#__PURE__*/ _react.default.createElement("small", null, "CHAPTER ", index + 1, " OF ", list.length, " · ★ ", score), /*#__PURE__*/ _react.default.createElement("h2", null, index ? _model.levels[n] : _model.titles[d.theme]), /*#__PURE__*/ _react.default.createElement(_model.Art, {
-        id: 7,
-        className: "map"
-    }, /*#__PURE__*/ _react.default.createElement("button", {
-        className: "pin",
-        "aria-label": "Explore",
-        style: {
-            left: 20 + index * 55 / (list.length - 1) + '%',
-            bottom: 8 + index * 55 / (list.length - 1) + '%'
-        },
-        onClick: ()=>set('play')
-    }, d.avatar)), /*#__PURE__*/ _react.default.createElement("div", {
-        className: "dots"
-    }, list.map((x, i)=>/*#__PURE__*/ _react.default.createElement("span", {
-            key: i,
-            className: i <= index ? 'active' : ''
-        }, i < index ? '✓' : i + 1))), /*#__PURE__*/ _react.default.createElement("button", {
-        className: "primary",
-        onClick: ()=>set('play')
-    }, n === 5 ? 'Read my letter' : 'Start chapter', " →")) : phase === 'reward' ? /*#__PURE__*/ _react.default.createElement(_react.default.Fragment, null, /*#__PURE__*/ _react.default.createElement("small", null, "MEMORY ", index + 1, " · ★ ", score), /*#__PURE__*/ _react.default.createElement("div", {
-        className: "polaroid"
-    }, photo ? /*#__PURE__*/ _react.default.createElement("img", {
-        alt: "Unlocked photo",
-        src: photo
+        onClick: ()=>show('quiz')
+    }, "Open gift →")) : page === 'quiz' ? /*#__PURE__*/ _react.default.createElement(_react.default.Fragment, null, /*#__PURE__*/ _react.default.createElement("div", {
+        className: "row"
+    }, /*#__PURE__*/ _react.default.createElement("b", null, d.avatar, " ", i + 1, " / ", count), /*#__PURE__*/ _react.default.createElement("progress", {
+        value: i + (picked ? 1 : 0),
+        max: count
+    }), /*#__PURE__*/ _react.default.createElement("strong", null, "★ ", points)), /*#__PURE__*/ _react.default.createElement("div", {
+        className: "scene"
+    }, current >= 0 ? /*#__PURE__*/ _react.default.createElement("img", {
+        src: d.photos[current],
+        alt: "A shared moment"
     }) : /*#__PURE__*/ _react.default.createElement(_model.Art, {
-        id: index % 2 ? d.theme : 7
-    }), /*#__PURE__*/ _react.default.createElement("p", null, d.captions[index] || (!index ? d.memory : [
-        'One step closer to your surprise.',
-        'A little more of our story…',
-        'Keep this moment.'
-    ][index % 3]))), list[index + 1] === 9 && /*#__PURE__*/ _react.default.createElement("h3", null, "Save this code · ", code), /*#__PURE__*/ _react.default.createElement("button", {
+        id: [
+            d.theme,
+            0,
+            2,
+            4,
+            5,
+            7
+        ][i % 6]
+    })), /*#__PURE__*/ _react.default.createElement("small", null, d.from, " ASKS · ", streak, " IN A ROW"), /*#__PURE__*/ _react.default.createElement("h2", null, q), (order[i] ? [
+        a,
+        b
+    ] : [
+        b,
+        a
+    ]).map((x)=>/*#__PURE__*/ _react.default.createElement("button", {
+            className: 'wide choice ' + (picked ? x === a ? 'yes' : x === picked ? 'miss' : '' : ''),
+            disabled: !!picked,
+            key: x,
+            onClick: ()=>answer(x)
+        }, picked && x === a ? '✓ ' : '', x)), picked ? /*#__PURE__*/ _react.default.createElement("div", {
+        role: "status"
+    }, /*#__PURE__*/ _react.default.createElement("h3", null, hit ? streak % 3 === 0 ? 'A perfect trio! +8 ★' : 'You got it! +5 ★' : d.from + ' picked “' + a + '”'), /*#__PURE__*/ _react.default.createElement("p", null, hit ? 'That little detail mattered.' : 'No stars lost. Now you know one more thing.'), /*#__PURE__*/ _react.default.createElement("button", {
         className: "primary",
-        onClick: ()=>{
-            step(index + 1);
-            set('map');
+        onClick: forward
+    }, i === count - 1 ? 'Unlock the surprise' : 'Continue', " →")) : /*#__PURE__*/ _react.default.createElement("small", null, "One guess · No timer")) : page === 'break' ? /*#__PURE__*/ _react.default.createElement(Break, {
+        second: cuts.indexOf(i + 1) > 0,
+        next: (k)=>{
+            score(points + k);
+            extra(k);
+            show('memory');
         }
-    }, "Follow the trail →")) : n === 5 ? /*#__PURE__*/ _react.default.createElement(_react.default.Fragment, null, /*#__PURE__*/ _react.default.createElement("small", null, "★ ", score, " STARS · ", d.occasion), /*#__PURE__*/ _react.default.createElement("h2", null, "For ", d.to, ", with love"), /*#__PURE__*/ _react.default.createElement("div", {
+    }) : page === 'memory' ? /*#__PURE__*/ _react.default.createElement(_react.default.Fragment, null, /*#__PURE__*/ _react.default.createElement("small", null, "★ ", points, " ", cuts.includes(i + 1) && bonus ? ' · +2 BONUS' : ''), /*#__PURE__*/ _react.default.createElement("h2", null, "A moment between us"), /*#__PURE__*/ _react.default.createElement("div", {
+        className: "polaroid"
+    }, current >= 0 ? /*#__PURE__*/ _react.default.createElement("img", {
+        src: d.photos[current],
+        alt: "Memory"
+    }) : /*#__PURE__*/ _react.default.createElement(_model.Art, {
+        id: d.theme
+    }), /*#__PURE__*/ _react.default.createElement("p", null, d.captions[current] || d.memory)), /*#__PURE__*/ _react.default.createElement("button", {
+        className: "primary",
+        onClick: advance
+    }, "Next question →")) : page === 'album' ? /*#__PURE__*/ _react.default.createElement(_react.default.Fragment, null, /*#__PURE__*/ _react.default.createElement("small", null, correct, " / ", count, " RIGHT · ", points, " STARS"), /*#__PURE__*/ _react.default.createElement("h2", null, "Our little story"), /*#__PURE__*/ _react.default.createElement("div", {
+        className: "polaroid film",
+        key: frame
+    }, d.photos.length ? /*#__PURE__*/ _react.default.createElement("img", {
+        src: d.photos[frame],
+        alt: "Memory"
+    }) : /*#__PURE__*/ _react.default.createElement(_model.Art, {
+        id: d.theme
+    }), /*#__PURE__*/ _react.default.createElement("p", null, d.captions[frame] || d.memory)), d.video && frame >= d.photos.length - 1 && /*#__PURE__*/ _react.default.createElement("video", {
+        controls: true,
+        playsInline: true,
+        src: d.video
+    }), /*#__PURE__*/ _react.default.createElement("div", {
+        className: "actions"
+    }, frame < d.photos.length - 1 && /*#__PURE__*/ _react.default.createElement("button", {
+        onClick: ()=>seek(frame + 1)
+    }, "Next photo →"), /*#__PURE__*/ _react.default.createElement("button", {
+        className: "primary",
+        onClick: ()=>show('end')
+    }, "Read my letter →"))) : /*#__PURE__*/ _react.default.createElement(_react.default.Fragment, null, /*#__PURE__*/ _react.default.createElement("small", null, d.occasion, " · ", correct, " / ", count, " RIGHT"), /*#__PURE__*/ _react.default.createElement("h2", null, "★ ", points, " stars"), /*#__PURE__*/ _react.default.createElement("div", {
         className: "letter"
     }, /*#__PURE__*/ _react.default.createElement("div", {
         className: "polaroid"
-    }, d.photos[0] ? /*#__PURE__*/ _react.default.createElement("img", {
-        src: d.photos[0],
-        alt: "Keepsake"
-    }) : /*#__PURE__*/ _react.default.createElement(_model.Art, {
-        id: d.theme
-    }), /*#__PURE__*/ _react.default.createElement("p", null, d.note), /*#__PURE__*/ _react.default.createElement("b", null, "— ", d.from))), d.voice && /*#__PURE__*/ _react.default.createElement("audio", {
+    }, /*#__PURE__*/ _react.default.createElement("h3", null, "Dear ", d.to, ","), /*#__PURE__*/ _react.default.createElement("p", null, d.note), /*#__PURE__*/ _react.default.createElement("b", null, "— ", d.from))), d.voice && /*#__PURE__*/ _react.default.createElement("audio", {
         controls: true,
         src: d.voice
     }), /*#__PURE__*/ _react.default.createElement("div", {
@@ -2370,33 +2299,11 @@ function Game({ d, exit, recipient = false, preview = false }) {
     }, /*#__PURE__*/ _react.default.createElement("button", {
         onClick: ()=>print()
     }, "Print keepsake"), /*#__PURE__*/ _react.default.createElement("button", {
-        onClick: ()=>{
-            step(0);
-            total(0);
-            set('intro');
-        }
+        onClick: replay
     }, "Replay")), !preview && /*#__PURE__*/ _react.default.createElement("button", {
         className: "primary",
-        onClick: ()=>(0, _model.go)('themes?gift=1')
-    }, "Make a gift of your own · ₹49 →")) : n === 2 ? /*#__PURE__*/ _react.default.createElement(Quiz, {
-        d,
-        finish
-    }) : [
-        7,
-        9,
-        10,
-        11
-    ].includes(n) ? /*#__PURE__*/ _react.default.createElement(Special, {
-        n,
-        d,
-        finish,
-        code
-    }) : /*#__PURE__*/ _react.default.createElement(Round, {
-        n,
-        d,
-        finish,
-        relax
-    })));
+        onClick: ()=>(0, _model.go)('themes')
+    }, "Make your own gift · ₹49 →"))));
 }
 
 },function(module,exports){"use strict";
@@ -2466,7 +2373,7 @@ function Account({ user, setUser, msg, after, mode }) {
         className: "compact"
     }, /*#__PURE__*/ _react.default.createElement("article", null, /*#__PURE__*/ _react.default.createElement(_model.Art, {
         id: 5
-    }), /*#__PURE__*/ _react.default.createElement("h2", null, user ? 'Hi, ' + user : signup ? 'Create an account' : 'Welcome back'), mode === 'offline' ? /*#__PURE__*/ _react.default.createElement(_react.default.Fragment, null, /*#__PURE__*/ _react.default.createElement("p", null, "This preview stores drafts on this device. Start the included story server for accounts and hosted links."), /*#__PURE__*/ _react.default.createElement("button", {
+    }), /*#__PURE__*/ _react.default.createElement("h2", null, user ? 'Hi, ' + user : signup ? 'Create an account' : 'Welcome back'), mode === 'unavailable' ? /*#__PURE__*/ _react.default.createElement("p", null, "Account storage is being configured. You can still save drafts in this browser.") : mode === 'offline' ? /*#__PURE__*/ _react.default.createElement(_react.default.Fragment, null, /*#__PURE__*/ _react.default.createElement("p", null, "This preview stores drafts on this device. Start the included story server for accounts and hosted links."), /*#__PURE__*/ _react.default.createElement("button", {
         onClick: ()=>(0, _model.go)('dashboard')
     }, "My drafts")) : user ? /*#__PURE__*/ _react.default.createElement("button", {
         onClick: ()=>(0, _model.task)(async ()=>{
@@ -2541,7 +2448,15 @@ function Dashboard({ user, msg, restore }) {
                     refresh();
                 }
             }
-        }, "Delete")))), user && /*#__PURE__*/ _react.default.createElement(_react.default.Fragment, null, /*#__PURE__*/ _react.default.createElement("h3", null, "Shared gifts"), !gifts.length && /*#__PURE__*/ _react.default.createElement("p", null, "No active links yet."), gifts.map((g)=>/*#__PURE__*/ _react.default.createElement("article", {
+        }, "Delete")))), user && /*#__PURE__*/ _react.default.createElement(_react.default.Fragment, null, localStorage.getItem('pending:' + user) && /*#__PURE__*/ _react.default.createElement("button", {
+        onClick: ()=>(0, _model.task)(async ()=>{
+                let r = await (0, _model.api)('recover', {
+                    order: localStorage.getItem('pending:' + user)
+                });
+                localStorage.removeItem('pending:' + user);
+                (0, _model.go)('share/' + r.id);
+            }, msg)
+    }, "Check last payment"), /*#__PURE__*/ _react.default.createElement("h3", null, "Shared gifts"), !gifts.length && /*#__PURE__*/ _react.default.createElement("p", null, "No active links yet."), gifts.map((g)=>/*#__PURE__*/ _react.default.createElement("article", {
             className: "row",
             key: g.id
         }, /*#__PURE__*/ _react.default.createElement("b", null, g.recipient), /*#__PURE__*/ _react.default.createElement("span", null, "Expires ", new Date(g.expires).toLocaleDateString()), /*#__PURE__*/ _react.default.createElement("button", {
@@ -2584,7 +2499,7 @@ _export(exports, {
 });
 const _react = /*#__PURE__*/ _interop_require_wildcard(load(1));
 const _model = load(3);
-const _index = /*#__PURE__*/ _interop_require_default(load(9));
+const _index = /*#__PURE__*/ _interop_require_default(load(10));
 function _interop_require_default(obj) {
     return obj && obj.__esModule ? obj : {
         default: obj
@@ -2659,26 +2574,36 @@ function Checkout({ d, user, mode, msg, onLocal }) {
     async function order() {
         if ((0, _model.issue)(d)) return msg((0, _model.issue)(d));
         if (mode === 'offline') return onLocal();
+        if (![
+            'demo',
+            'test',
+            'live'
+        ].includes(mode)) return msg('Checkout is not connected yet.');
         if (!user) return (0, _model.go)('account/checkout');
         set(true);
         try {
-            if (mode === 'test' && !window.Razorpay) await new Promise((yes, no)=>{
+            if ([
+                'test',
+                'live'
+            ].includes(mode) && !window.Razorpay) await new Promise((yes, no)=>{
                 let el = document.createElement('script');
                 el.src = 'https://checkout.razorpay.com/v1/checkout.js';
                 el.onload = yes;
                 el.onerror = ()=>no(Error('Could not load checkout'));
                 document.body.append(el);
             });
-            let r = await (0, _model.api)('order', d);
+            let r = window.cloud ? await cloudOrder(d) : await (0, _model.api)('order', d);
             if (r.id) return (0, _model.go)('share/' + r.id);
+            localStorage.setItem('pending:' + user, r.order);
             let checkout = new window.Razorpay({
                 key: r.key,
                 order_id: r.order,
                 amount: r.amount,
                 currency: 'INR',
-                name: 'PlayMyStory • Test',
+                name: mode === 'live' ? 'PlayMyStory' : 'PlayMyStory • Test',
                 handler: async (receipt)=>(0, _model.task)(async ()=>{
                         let paid = await (0, _model.api)('verify', receipt);
+                        localStorage.removeItem('pending:' + user);
                         (0, _model.go)('share/' + paid.id);
                     }, msg),
                 modal: {
@@ -2693,7 +2618,7 @@ function Checkout({ d, user, mode, msg, onLocal }) {
     }
     return /*#__PURE__*/ _react.default.createElement("section", {
         className: "compact"
-    }, /*#__PURE__*/ _react.default.createElement("article", null, /*#__PURE__*/ _react.default.createElement("small", null, mode === 'test' ? 'RAZORPAY TEST' : 'FREE DEMO', " · NO REAL CHARGE"), /*#__PURE__*/ _react.default.createElement("h2", null, "One last look"), /*#__PURE__*/ _react.default.createElement(_model.Art, {
+    }, /*#__PURE__*/ _react.default.createElement("article", null, /*#__PURE__*/ _react.default.createElement("small", null, mode === 'live' ? 'RAZORPAY · ONE-TIME PAYMENT' : mode === 'blocked' || mode === 'unavailable' ? 'PAYMENT SETUP PENDING' : mode === 'test' ? 'RAZORPAY TEST · NO REAL CHARGE' : 'FREE DEMO · NO REAL CHARGE'), /*#__PURE__*/ _react.default.createElement("h2", null, "One last look"), /*#__PURE__*/ _react.default.createElement(_model.Art, {
         id: d.theme
     }), /*#__PURE__*/ _react.default.createElement("h3", null, _model.titles[d.theme], " for ", d.to), /*#__PURE__*/ _react.default.createElement("p", null, d.photos.length, " photos · ", d.questions.length, " questions"), /*#__PURE__*/ _react.default.createElement("div", {
         className: "row"
@@ -2701,16 +2626,16 @@ function Checkout({ d, user, mode, msg, onLocal }) {
         onClick: ()=>(0, _model.go)('create/preview')
     }, "Edit"), " ", /*#__PURE__*/ _react.default.createElement("button", {
         className: "primary",
-        disabled: busy || !mode,
+        disabled: busy || !mode || mode === 'blocked' || mode === 'unavailable',
         onClick: ()=>(0, _model.task)(order, msg)
-    }, mode === 'offline' ? 'Create gift' : !user ? 'Sign in to continue' : mode === 'test' ? 'Pay in test mode' : 'Simulate checkout', " →")));
+    }, mode === 'blocked' || mode === 'unavailable' ? 'Checkout unavailable' : mode === 'offline' ? 'Create gift' : !user ? 'Sign in to continue' : mode === 'live' ? 'Pay ₹' + _model.prices[d.plan] : mode === 'test' ? 'Pay in test mode' : 'Simulate checkout', " →")));
 }
 function base64(text) {
     return btoa(Array.from(new TextEncoder().encode(text), (b)=>String.fromCharCode(b)).join('')).replaceAll('+', '-').replaceAll('/', '_');
 }
 function decode(s) {
     let d = JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(s.replaceAll('-', '+').replaceAll('_', '/')), (c)=>c.charCodeAt(0))));
-    if (!_model.prices[d.plan] || !_model.titles[d.theme] || !Number.isInteger(d.plan) || !Number.isInteger(d.theme) || !Array.isArray(d.questions) || !d.questions.length || d.questions.length > 15 || d.questions.some((q)=>!Array.isArray(q) || q.length !== 3 || q.some((x)=>typeof x !== 'string')) || [
+    if (!_model.prices[d.plan] || !_model.titles[d.theme] || !Number.isInteger(d.plan) || !Number.isInteger(d.theme) || !Array.isArray(d.questions) || !d.questions.length || d.questions.length > 24 || d.questions.some((q)=>!Array.isArray(q) || q.length !== 3 || q.some((x)=>typeof x !== 'string')) || [
         'from',
         'to',
         'memory',
@@ -2778,6 +2703,23 @@ function Share({ id, d, msg }) {
         onClick: ()=>(0, _model.go)(local ? 'preview' : 'play/' + id)
     }, "Play now"))));
 }
+async function cloudOrder(d) {
+    let text = JSON.stringify(d);
+    if (text.length < 1700000) return (0, _model.api)('order', {
+        story: d
+    });
+    let { upload } = await (0, _model.api)('begin', {});
+    let parts = 0;
+    for(let i = 0; i < text.length; i += 1700000)await (0, _model.api)('part', {
+        upload,
+        index: parts++,
+        chunk: text.slice(i, i + 1700000)
+    });
+    return (0, _model.api)('order', {
+        upload,
+        parts
+    });
+}
 
 },function(module,exports){//---------------------------------------------------------------------
 // QRCode for JavaScript
@@ -2797,11 +2739,11 @@ function Share({ id, d, msg }) {
 // Modified to work in node for this project (and some refactoring)
 //---------------------------------------------------------------------
 
-var QR8bitByte = load(10);
-var QRUtil = load(12);
-var QRPolynomial = load(13);
-var QRRSBlock = load(16);
-var QRBitBuffer = load(18);
+var QR8bitByte = load(11);
+var QRUtil = load(13);
+var QRPolynomial = load(14);
+var QRRSBlock = load(17);
+var QRBitBuffer = load(19);
 
 function QRCode(typeNumber, errorCorrectLevel) {
 	this.typeNumber = typeNumber;
@@ -3242,7 +3184,7 @@ QRCode.createBytes = function(buffer, rsBlocks) {
 
 module.exports = QRCode;
 
-},function(module,exports){var QRMode = load(11);
+},function(module,exports){var QRMode = load(12);
 
 function QR8bitByte(data) {
 	this.mode = QRMode.MODE_8BIT_BYTE;
@@ -3272,10 +3214,10 @@ module.exports = QR8bitByte;
     MODE_KANJI :        1 << 3
 };
 
-},function(module,exports){var QRMode = load(11);
-var QRPolynomial = load(13);
-var QRMath = load(14);
-var QRMaskPattern = load(15);
+},function(module,exports){var QRMode = load(12);
+var QRPolynomial = load(14);
+var QRMath = load(15);
+var QRMaskPattern = load(16);
 
 var QRUtil = {
 
@@ -3545,7 +3487,7 @@ var QRUtil = {
 
 module.exports = QRUtil;
 
-},function(module,exports){var QRMath = load(14);
+},function(module,exports){var QRMath = load(15);
 
 function QRPolynomial(num, shift) {
 	if (num.length === undefined) {
@@ -3668,7 +3610,7 @@ module.exports = QRMath;
 	PATTERN111 : 7
 };
 
-},function(module,exports){var QRErrorCorrectLevel = load(17);
+},function(module,exports){var QRErrorCorrectLevel = load(18);
 
 function QRRSBlock(totalCount, dataCount) {
 	this.totalCount = totalCount;
@@ -4048,7 +3990,7 @@ function checkDCE() {
   // DCE check should happen before ReactDOM bundle executes so that
   // DevTools can report bad minification during injection.
   checkDCE();
-  module.exports = load(20);
+  module.exports = load(21);
 
 
 },function(module,exports){/**
@@ -4065,9 +4007,9 @@ function checkDCE() {
  Modernizr 3.0.0pre (Custom Build) | MIT
 */
 "use strict";
-var Scheduler = load(21),
+var Scheduler = load(22),
   React = load(1),
-  ReactDOM = load(23);
+  ReactDOM = load(24);
 function formatProdErrorMessage(code) {
   var url = "https://react.dev/errors/" + code;
   if (1 < arguments.length) {
@@ -22715,7 +22657,7 @@ exports.version = "19.3.1";
 },function(module,exports){'use strict';
 
 
-  module.exports = load(22);
+  module.exports = load(23);
 
 
 },function(module,exports){/**
@@ -23093,7 +23035,7 @@ function checkDCE() {
   // DCE check should happen before ReactDOM bundle executes so that
   // DevTools can report bad minification during injection.
   checkDCE();
-  module.exports = load(24);
+  module.exports = load(25);
 
 
 },function(module,exports){/**
@@ -23326,7 +23268,7 @@ exports.useFormStatus = function () {
 };
 exports.version = "19.3.1";
 
-}],cache={};function load(i){if(!cache[i]){let m=cache[i]={exports:{}};mods[i](m,m.exports)}return cache[i].exports} load(19).createRoot(document.getElementById("root")).render(load(1).createElement(load(0).default))})()</script></body></html>
+}],cache={};function load(i){if(!cache[i]){let m=cache[i]={exports:{}};mods[i](m,m.exports)}return cache[i].exports} load(20).createRoot(document.getElementById("root")).render(load(1).createElement(load(0).default))})()</script></body></html>
 <!--
 MIT License
 
